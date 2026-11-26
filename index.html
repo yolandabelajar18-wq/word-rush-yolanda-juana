@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WordRush — Game Kata & Refleks</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <header class="game-header">
+            <div class="brand">
+                <span class="creator-pill">🌸 Karya Yolanda Suchesi &amp; Juana Taruli</span>
+                <h1>⚡ WordRush</h1>
+            </div>
+            <div class="header-right">
+                <button id="soundToggle" class="sound-btn" title="Suara Aktif/Nonaktif">🔊</button>
+                <div class="high-score-box">
+                    <span class="label">Rekor</span>
+                    <strong id="highScore">0</strong>
+                </div>
+            </div>
+        </header>
+
+        <!-- Duo Maskot Animasi Yolanda & Juana -->
+        <div id="duoMascot" class="duo-stage">
+            <div id="speechBubble" class="speech-bubble">Halo! Siap main bareng kami? ✨</div>
+            <div class="characters-row">
+                <!-- Karakter 1: Yolanda (Rambut panjang lurus + curly di bawah, tinggi & langsing) -->
+                <div class="char-card char-left">
+                    <svg class="chibi-svg tall-girl" viewBox="0 0 120 156" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Rambut belakang panjang sampai bawah + gelombang curly di ujung -->
+                        <path d="M30 42 C24 72, 25 104, 28 128 C22 132, 34 138, 38 132 C42 138, 54 138, 58 132 C62 138, 74 138, 78 132 C82 138, 94 132, 88 128 C91 104, 92 72, 86 42 Z" fill="#5c3a4d"/>
+                        <!-- Leher & Kepala -->
+                        <rect x="54.5" y="64" width="11" height="11" rx="5" fill="#fde2d2"/>
+                        <circle cx="60" cy="46" r="24" fill="#fde2d2"/>
+                        <!-- Rambut depan lurus -->
+                        <path d="M36 45 C36 25, 84 25, 84 45 C75 33, 45 33, 36 45 Z" fill="#5c3a4d"/>
+                        <!-- Pita Pink -->
+                        <polygon points="36,24 46,29 36,34" fill="#ec4899"/>
+                        <polygon points="54,24 44,29 54,34" fill="#ec4899"/>
+                        <circle cx="45" cy="29" r="3.5" fill="#fbcfe8"/>
+                        <!-- Mata berkedip -->
+                        <g class="eyes-yolanda">
+                            <circle cx="50.5" cy="48" r="3.4" fill="#3b1d36"/>
+                            <circle cx="69.5" cy="48" r="3.4" fill="#3b1d36"/>
+                            <circle cx="51.7" cy="46.8" r="1.2" fill="#ffffff"/>
+                            <circle cx="70.7" cy="46.8" r="1.2" fill="#ffffff"/>
+                        </g>
+                        <!-- Pipi & Senyum -->
+                        <ellipse cx="44" cy="54" rx="4" ry="2.2" fill="#f9a8d4"/>
+                        <ellipse cx="76" cy="54" rx="4" ry="2.2" fill="#f9a8d4"/>
+                        <path d="M55 56 Q60 61 65 56" stroke="#be185d" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+                        <!-- Badan tinggi & langsing + rok -->
+                        <path d="M47 75 L73 75 L75 106 L45 106 Z" fill="#f472b6"/>
+                        <path d="M45 106 L75 106 L80 128 L40 128 Z" fill="#fbcfe8"/>
+                        <!-- Tangan & Kaki langsing -->
+                        <path d="M47 78 L35 98" stroke="#fde2d2" stroke-width="6" stroke-linecap="round"/>
+                        <path d="M73 78 L85 96" stroke="#fde2d2" stroke-width="6" stroke-linecap="round"/>
+                        <line x1="52" y1="128" x2="50" y2="148" stroke="#fde2d2" stroke-width="6" stroke-linecap="round"/>
+                        <line x1="68" y1="128" x2="70" y2="148" stroke="#fde2d2" stroke-width="6" stroke-linecap="round"/>
+                        <ellipse cx="49" cy="150" rx="6" ry="3" fill="#be185d"/>
+                        <ellipse cx="71" cy="150" rx="6" ry="3" fill="#be185d"/>
+                    </svg>
+                    <span class="char-name">Yolanda</span>
+                </div>
+
+                <!-- Hati penghubung -->
+                <div class="duo-heart">💖</div>
+
+                <!-- Karakter 2: Juana (Rambut lurus panjang sedikit lebih pendek dari Yolanda, berkacamata, tinggi & langsing sama) -->
+                <div class="char-card char-right">
+                    <svg class="chibi-svg tall-girl" viewBox="0 0 120 156" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Rambut belakang lurus panjang (lebih pendek sedikit dari Yolanda) -->
+                        <path d="M32 42 L88 42 L86 114 L34 114 Z" rx="10" fill="#4a2c3d"/>
+                        <!-- Leher & Kepala -->
+                        <rect x="54.5" y="64" width="11" height="11" rx="5" fill="#fbd7c4"/>
+                        <circle cx="60" cy="46" r="24" fill="#fbd7c4"/>
+                        <!-- Rambut depan lurus -->
+                        <path d="M36 45 C36 25, 84 25, 84 45 C75 34, 45 34, 36 45 Z" fill="#4a2c3d"/>
+                        <!-- Jepit Bintang -->
+                        <polygon points="75,24 76.8,28 81,28 77.6,30.5 78.8,34.8 75,32.2 71.2,34.8 72.4,30.5 69,28 73.2,28" fill="#fde047"/>
+                        <!-- Mata berkedip -->
+                        <g class="eyes-juana">
+                            <circle cx="50.5" cy="48" r="3.2" fill="#3b1d36"/>
+                            <circle cx="69.5" cy="48" r="3.2" fill="#3b1d36"/>
+                            <circle cx="51.6" cy="46.9" r="1.1" fill="#ffffff"/>
+                            <circle cx="70.6" cy="46.9" r="1.1" fill="#ffffff"/>
+                        </g>
+                        <!-- Kacamata Juana -->
+                        <rect x="42.5" y="42.5" width="15" height="11" rx="4" fill="rgba(255,255,255,0.25)" stroke="#9d174d" stroke-width="2"/>
+                        <rect x="62.5" y="42.5" width="15" height="11" rx="4" fill="rgba(255,255,255,0.25)" stroke="#9d174d" stroke-width="2"/>
+                        <line x1="57.5" y1="47.5" x2="62.5" y2="47.5" stroke="#9d174d" stroke-width="2"/>
+                        <!-- Pipi & Senyum -->
+                        <ellipse cx="44" cy="55.5" rx="3.8" ry="2" fill="#f9a8d4"/>
+                        <ellipse cx="76" cy="55.5" rx="3.8" ry="2" fill="#f9a8d4"/>
+                        <path d="M55 57 Q60 61.5 65 57" stroke="#be185d" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+                        <!-- Badan tinggi & langsing (disamakan dengan Yolanda) + rok -->
+                        <path d="M47 75 L73 75 L75 106 L45 106 Z" fill="#ec4899"/>
+                        <path d="M45 106 L75 106 L80 128 L40 128 Z" fill="#f9a8d4"/>
+                        <!-- Tangan & Kaki langsing -->
+                        <path d="M47 78 L35 96" stroke="#fbd7c4" stroke-width="6" stroke-linecap="round"/>
+                        <path d="M73 78 L85 98" stroke="#fbd7c4" stroke-width="6" stroke-linecap="round"/>
+                        <line x1="52" y1="128" x2="50" y2="148" stroke="#fbd7c4" stroke-width="6" stroke-linecap="round"/>
+                        <line x1="68" y1="128" x2="70" y2="148" stroke="#fbd7c4" stroke-width="6" stroke-linecap="round"/>
+                        <ellipse cx="49" cy="150" rx="6" ry="3" fill="#be185d"/>
+                        <ellipse cx="71" cy="150" rx="6" ry="3" fill="#be185d"/>
+                    </svg>
+                    <span class="char-name">Juana</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Layar Awal -->
+        <div id="startScreen" class="screen active">
+            <h2>Uji Kecepatan &amp; Ketajaman Katamu!</h2>
+            <p class="desc">
+                Tebak kata tersembunyi dari huruf acak berdasarkan petunjuk sebelum waktu <strong>30 detik</strong> habis. Kumpulkan <strong>Kombo ✨</strong> untuk poin berlipat!
+            </p>
+            <div class="rules-grid">
+                <div class="rule-card">💗 <strong>3 Nyawa</strong><br>Salah tebak atau waktu habis = -1 nyawa</div>
+                <div class="rule-card">⏳ <strong>30 Detik</strong><br>Sisa waktu menambah bonus skor</div>
+                <div class="rule-card">✨ <strong>Streak Kombo</strong><br>Benar beruntun melipatgandakan poin</div>
+            </div>
+            <button id="startBtn" class="primary-btn">Mulai Bermain 🚀</button>
+        </div>
+
+        <!-- Layar Permainan -->
+        <div id="playScreen" class="screen">
+            <div class="hud-bar">
+                <div class="hud-item">
+                    <span>Nyawa</span>
+                    <strong id="livesDisplay">💗💗💗</strong>
+                </div>
+                <div class="hud-item">
+                    <span>Kombo</span>
+                    <strong id="streakDisplay">✨ 0x</strong>
+                </div>
+                <div class="hud-item">
+                    <span>Skor</span>
+                    <strong id="scoreDisplay">0</strong>
+                </div>
+            </div>
+
+            <div class="timer-wrapper">
+                <div class="timer-top">
+                    <span>⏱️ Sisa Waktu</span>
+                    <strong id="timerText">30 dtk</strong>
+                </div>
+                <div class="timer-track">
+                    <div id="timerBar" class="timer-fill"></div>
+                </div>
+            </div>
+
+            <div class="clue-box">
+                <span id="categoryBadge" class="cat-badge">Kategori</span>
+                <p id="clueText">Petunjuk kata akan muncul di sini...</p>
+            </div>
+
+            <!-- Kotak Jawaban -->
+            <div id="answerSlots" class="slots-container"></div>
+
+            <!-- Tombol Huruf Acak -->
+            <div id="letterPool" class="pool-container"></div>
+
+            <div class="control-row">
+                <button id="clearBtn" class="secondary-btn">↺ Reset Huruf</button>
+                <button id="hintBtn" class="hint-btn">💡 Bantuan (-15 Poin)</button>
+                <button id="skipBtn" class="danger-btn">Lewati ⏭️</button>
+            </div>
+
+            <p id="feedbackMsg" class="feedback-msg"></p>
+        </div>
+
+        <!-- Layar Game Over -->
+        <div id="gameOverScreen" class="screen">
+            <div class="hero-icon">🎀</div>
+            <h2>Permainan Selesai!</h2>
+            <p class="desc">Terima kasih sudah bermain <strong>WordRush</strong>!</p>
+
+            <div class="final-stats">
+                <div class="stat-box">
+                    <span>Skor Akhir</span>
+                    <strong id="finalScore">0</strong>
+                </div>
+                <div class="stat-box">
+                    <span>Kata Tertebak</span>
+                    <strong id="wordsSolved">0</strong>
+                </div>
+                <div class="stat-box">
+                    <span>Rekor Terbaik</span>
+                    <strong id="finalHighScore">0</strong>
+                </div>
+            </div>
+
+            <button id="restartBtn" class="primary-btn">Main Lagi 🔄</button>
+        </div>
+
+        <footer class="game-footer">
+            Dikembangkan oleh <strong>Yolanda Suchesi</strong> &amp; <strong>Juana Taruli</strong> • Proyek Web Basic Coding
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
